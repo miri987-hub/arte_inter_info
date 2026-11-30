@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아르떼스피치 | 스피치·면접 대표 브랜드</title>
+<meta name="description" content="스피치/면접 대표 브랜드, 아르떼스피치. 1:1 맞춤 스피치·면접 코칭. 창원점·대구점.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg-out:#E6E1DE; --canvas:#F2F0EE; --paper:#FFFFFF; --soft:#FBFAF9;
+  --ink:#2A2526; --ink-2:#615759; --line:rgba(42,37,38,.10);
+  --wine:#8A2332; --wine-d:#6E1B28; --wine-bg:#F6E9EB;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:var(--bg-out);color:var(--ink);
+  font-size:17px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* 폰 폭 고정 */
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--canvas);position:relative;padding-bottom:86px}
+@media (min-width:481px){.app{box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.25)}}
+
+/* 상단 */
+header{position:sticky;top:0;z-index:50;background:rgba(242,240,238,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);height:66px;display:flex;align-items:center;padding:0 12px 0 14px}
+.logo img{height:52px;width:auto}
+.logo img.w{display:none}
+.sub-bar{display:none;width:100%;align-items:center}
+.sub-bar .back{font-weight:700;font-size:16px;padding:10px 8px 10px 0;min-width:72px;text-align:left}
+.sub-bar .ttl{flex:1;text-align:center;font-weight:800;font-size:18px}
+.sub-bar .home{min-width:72px;text-align:right;font-size:15px;font-weight:700;color:var(--wine);padding:10px 6px}
+body.sub .logo{display:none}
+body.sub .sub-bar{display:flex}
+
+/* 화면 전환 */
+.view{display:none;padding:24px 20px 30px}
+.view.on{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}}
+
+h2{font-size:24px;line-height:1.35;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.lead{color:var(--ink-2);margin-bottom:20px}
+.small{font-size:15px;color:var(--ink-2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:17px;border-radius:14px;padding:13px 18px;min-height:52px;width:100%;text-align:center}
+.btn[hidden]{display:none}
+.btn-wine{background:var(--wine);color:#fff}
+.btn-line{background:var(--paper);color:var(--wine);border:1.5px solid var(--wine)}
+.btn-kakao{background:#FEE500;color:#3A1D1D}
+.btn-kakao .kk{width:22px;height:22px;flex-basis:22px}
+.kk{width:20px;height:20px;fill:currentColor;flex:0 0 20px}
+.stack{display:grid;gap:8px}
+
+/* ===== 첫 화면 공통 ===== */
+#v-home{padding:0 0 26px}
+.tagline{font-weight:700;letter-spacing:-.01em}
+.home-h1{font-size:30px;line-height:1.32;font-weight:800;letter-spacing:-.035em}
+.menu-list{display:grid;gap:10px;padding:0 20px}
+.menu-list a{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;min-height:84px}
+.menu-list .t{flex:1}
+.menu-list b{display:block;font-size:19.5px;font-weight:800;letter-spacing:-.02em}
+.menu-list span{display:block;font-size:14.5px;color:var(--ink-2);margin-top:1px}
+.menu-list i{font-style:normal;font-weight:800;font-size:20px;color:var(--wine)}
+.ico{flex:0 0 46px;height:46px;border-radius:14px;background:var(--wine-bg);display:flex;align-items:center;justify-content:center}
+.ico svg{width:24px;height:24px;stroke:var(--wine);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 시안 A : 와인 커버 */
+.cover-a{background:var(--wine);color:#fff;padding:34px 22px 64px;position:relative;overflow:hidden}
+.cover-a::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.16)}
+.cover-a::before{content:"";position:absolute;right:-20px;top:-20px;width:140px;height:140px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.cover-a .tagline{display:inline-block;font-size:15px;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 14px;margin-bottom:16px}
+.cover-a p{color:rgba(255,255,255,.82);margin-top:10px;font-size:16.5px}
+.home-a .menu-list{margin-top:-38px;position:relative}
+
+.home-var{display:none}
+body[data-home="A"] .home-a,body[data-home="D"] .home-d,body[data-home="E"] .home-e,body[data-home="F"] .home-f{display:block}
+
+/* 새 시안 1 (D) : 잡지 표지처럼 — 흰 바탕, 큰 명조 제목, 가는 선 메뉴 */
+.home-d{background:#fff;padding-bottom:6px}
+.cover-d{padding:34px 24px 30px}
+.cover-d .tagline{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--wine)}
+.cover-d .tagline::after{content:"";flex:1;height:1px;background:var(--wine);opacity:.35}
+.cover-d .serif{font-family:"Noto Serif KR",serif;font-weight:700;font-size:44px;line-height:1.22;letter-spacing:-.04em;margin:26px 0 18px;color:var(--ink)}
+.cover-d .serif em{font-style:normal;color:var(--wine)}
+.cover-d p{color:var(--ink-2);font-size:16px}
+.rows{margin:0 24px 20px;border-top:1.5px solid var(--ink)}
+.rows a{display:flex;align-items:baseline;gap:12px;padding:19px 2px;border-bottom:1px solid var(--line)}
+.rows b{font-size:22px;font-weight:800;letter-spacing:-.03em;flex:0 0 auto}
+.rows span{flex:1;font-size:14px;color:var(--ink-2);text-align:right;line-height:1.4}
+.rows i{font-style:normal;color:var(--wine);font-weight:800}
+body[data-home="D"]:not(.sub) .app,body[data-home="D"]:not(.sub) header{background:#fff}
+
+/* 확정 첫 화면 (새 2, 밝은 버전) : 가운데 버건디 로고 */
+.home-e{background:linear-gradient(180deg,#FFFFFF 0%,var(--canvas) 62%)}
+.cover-e{text-align:center;padding:34px 24px 28px;position:relative;overflow:hidden}
+.cover-e::before{content:"";position:absolute;left:50%;top:-150px;width:440px;height:440px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(138,35,50,.10),rgba(138,35,50,0) 65%)}
+.cover-e > *{position:relative}
+.cover-e .big-logo{width:200px;margin:0 auto 16px}
+.cover-e .tagline{display:inline-block;font-size:15px;font-weight:700;color:var(--wine);background:var(--wine-bg);border-radius:999px;padding:5px 16px;margin-bottom:14px}
+.cover-e .home-h1{font-size:28px;color:var(--ink)}
+.cover-e p{color:var(--ink-2);margin-top:8px;font-size:15.5px}
+/* 첫 화면엔 큰 로고가 있으니 상단 줄은 숨기고, 안쪽 화면에서만 보여요 */
+body[data-home="E"]:not(.sub) header{display:none}
+body[data-home="E"]:not(.sub) .cover-e{padding-top:44px}
+
+/* 새 시안 3 (F) : 목소리 파형 — 말하기 학원을 그림으로 */
+.cover-f{padding:22px 20px 20px;text-align:center}
+.wave-card{background:var(--wine);border-radius:26px;padding:30px 18px 26px;color:#fff;position:relative;overflow:hidden}
+.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:84px;margin-bottom:22px}
+.wave span{display:block;width:5px;border-radius:3px;background:#fff;opacity:.9;transform-origin:center;animation:talk 1.6s ease-in-out infinite}
+@keyframes talk{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.wave span{animation:none}}
+.wave-card .tagline{font-size:15px;color:#F3C9CF;margin-bottom:8px}
+.wave-card .home-h1{font-size:29px}
+.wave-card p{color:rgba(255,255,255,.8);margin-top:8px;font-size:15.5px}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 20px}
+.pills a{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:14px 6px;text-align:center;font-weight:800;font-size:16.5px;min-height:56px;display:flex;align-items:center;justify-content:center;gap:6px}
+.pills a.main{grid-column:1/-1;background:var(--wine);border-color:var(--wine);color:#fff;font-size:18.5px;min-height:62px}
+.pills small{display:block;text-align:center;font-size:14px;color:var(--ink-2);margin-top:4px;grid-column:1/-1}
+
+/* 시안 고르기 (확정되면 지울 부분) */
+.picker{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;padding:16px 20px 0;font-size:14px;color:var(--ink-2)}
+.picker button{font-weight:700;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-size:14px}
+.picker button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ===== 목록 ===== */
+.list{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.list a{display:flex;align-items:center;gap:12px;padding:16px 18px;min-height:68px}
+.list a + a{border-top:1px solid var(--line)}
+.list .t{flex:1}
+.list b{display:block;font-size:18px;font-weight:700}
+.list span{display:block;font-size:14.5px;color:var(--ink-2);line-height:1.5}
+.list i{font-style:normal;color:var(--wine);font-weight:800;font-size:18px}
+
+/* 인사말: 편지처럼 차분한 일반 글 */
+.letter{padding:26px 22px}
+.letter p{color:var(--ink)!important;font-size:16.5px;line-height:1.85;margin-bottom:16px!important}
+.letter p:first-child{font-size:17.5px;line-height:1.75}
+.letter .sign{text-align:right;font-weight:400;margin-top:24px!important;display:flex;align-items:baseline;justify-content:flex-end;gap:10px}
+.script{font-family:"Mrs Saint Delafield",cursive;font-size:40px;line-height:1;color:#2A2526;font-weight:400}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+.quote{font-size:19px;font-weight:700;line-height:1.5;letter-spacing:-.02em;margin-bottom:14px}
+.card p{color:var(--ink-2);margin-bottom:12px}
+.promise{display:grid;gap:8px;margin:18px 0}
+.promise div{background:var(--wine-bg);border-radius:12px;padding:11px 14px;font-weight:600;font-size:16px}
+.promise b{color:var(--wine)}
+.sign{text-align:right;font-weight:700;margin:6px 0 0!important;color:var(--ink)!important}
+
+/* 강사 */
+.teachers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.t-card{background:var(--paper);border-radius:16px;overflow:hidden;border:1px solid var(--line);text-align:left}
+.t-card .ph{aspect-ratio:3/4;background:#E7E2DF;overflow:hidden}
+.t-card .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.t-card .tx{padding:11px 13px 13px}
+.t-card .role{font-size:13px;color:var(--wine);font-weight:700}
+.t-card .nm{display:block;font-size:18px;font-weight:800;margin:1px 0 3px}
+.t-card .one{display:block;font-size:14px;color:var(--ink-2);line-height:1.45}
+.sheet-bg{position:fixed;inset:0;background:rgba(20,15,16,.5);z-index:90;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:91;background:var(--paper);border-radius:22px 22px 0 0;max-height:86vh;overflow-y:auto;
+  max-width:480px;margin:0 auto;transform:translateY(100%);visibility:hidden;transition:transform .26s ease,visibility .26s}
+.sheet.open{transform:none;visibility:visible}
+.sheet-head{position:sticky;top:0;background:var(--paper);padding:16px 18px 12px 20px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.sheet-head img{width:58px;height:72px;object-fit:cover;object-position:top;border-radius:10px}
+.sheet-head .role{font-size:13.5px;color:var(--wine);font-weight:700}
+.sheet-head .nm{font-size:21px;font-weight:800}
+.x{margin-left:auto;font-size:28px;line-height:1;color:var(--ink-2);padding:6px 8px}
+.sheet-body{padding:16px 20px 40px}
+.sheet-body h4{font-size:15.5px;color:var(--wine);margin:16px 0 4px}
+.sheet-body h4:first-child{margin-top:0}
+.sheet-body ul{list-style:none}
+.sheet-body li{padding-left:13px;position:relative;color:var(--ink-2);font-size:16px}
+.sheet-body li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--wine)}
+
+/* 오시는 길 */
+.branch{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:12px}
+.badge{display:inline-block;vertical-align:3px;margin-left:6px;font-size:13px;font-weight:700;color:var(--wine);background:var(--wine-bg);border-radius:999px;padding:2px 10px}
+.branch p{color:var(--ink-2);font-size:16px;margin:4px 0 14px}
+.branch .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.branch .btn{font-size:16px;min-height:48px;padding:10px}
+
+/* 특화교육 상세 */
+.sec{margin-bottom:22px}
+.sec-t{font-size:15px;font-weight:800;color:var(--wine);margin-bottom:8px}
+.who{display:grid;gap:6px}
+.who div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:16px}
+.intro{background:var(--wine-bg);border-radius:14px;padding:16px;font-size:16px;color:var(--ink)}
+.weeks{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.wk{display:flex;gap:12px;padding:14px 16px}
+.wk + .wk{border-top:1px solid var(--line)}
+.wk .no{flex:0 0 46px;font-weight:800;color:var(--wine);font-size:15px;padding-top:1px}
+.wk b{display:block;font-size:16.5px;line-height:1.45}
+.wk span{display:block;font-size:14.5px;color:var(--ink-2);line-height:1.55;margin-top:3px}
+.perk{display:grid;gap:8px}
+.perk div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.perk b{display:block;font-size:16px}
+.perk span{font-size:14.5px;color:var(--ink-2)}
+
+/* 학원소식 */
+.pass-note{background:var(--wine-bg);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:15.5px;margin-bottom:10px}
+.pass-note b{color:var(--wine)}
+.pass-years{display:grid;gap:8px;margin-bottom:8px}
+.pass-years .btn{font-size:16px;min-height:48px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:16px}
+.seg button{font-weight:700;font-size:17px;border-radius:10px;padding:11px;color:var(--ink-2)}
+.seg button.on{background:var(--wine);color:#fff}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gallery figure{border-radius:14px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.gallery .im{aspect-ratio:1;background:#E7E2DF}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gallery figcaption{font-size:14px;padding:8px 10px;line-height:1.45;color:var(--ink-2)}
+.gallery figcaption:empty{display:none}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-2);background:var(--paper);border:1px dashed rgba(42,37,38,.2);border-radius:14px;padding:30px 16px;font-size:15.5px}
+
+/* 수업 신청 */
+.apply-step{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+.apply-step .hd{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.apply-step .n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px;margin-top:1px}
+.apply-step h3{font-size:18.5px}
+.apply-step p{font-size:15.5px;color:var(--ink-2);margin-top:2px}
+.btn-plain{background:var(--paper);color:var(--ink);border:1px solid rgba(42,37,38,.18)}
+.btn-check{background:var(--paper);color:var(--ink);border:1.5px solid rgba(42,37,38,.22);justify-content:flex-start;padding-left:16px}
+.btn-kakao-real{background:#FEE500;color:#3A1D1D}
+.btn-kakao-real .kk{width:24px;height:24px;flex-basis:24px}
+.copy-mini{display:inline-flex;align-items:center;gap:3px;margin-left:8px;font-size:13.5px;font-weight:600;color:var(--ink-2);padding:4px 6px;vertical-align:1px}
+.copy-mini svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.say{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700;color:var(--ink);text-align:center;margin-bottom:10px;font-size:17px}
+.copied{font-size:14px;color:var(--wine);text-align:center;margin-top:6px;min-height:20px}
+
+/* 가맹문의 */
+.fr-list{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.fr-list > div{display:flex;gap:14px;align-items:flex-start;padding:14px 16px}
+.fr-list > div + div{border-top:1px solid var(--line)}
+.fr-list .no{flex:0 0 28px;height:28px;border-radius:8px;background:var(--wine-bg);color:var(--wine);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.fr-list b{display:block;font-size:17px;line-height:1.45}
+.fr-list small{display:block;font-size:14.5px;color:var(--ink-2);line-height:1.5;margin-top:2px}
+.fr-note{font-size:14.5px;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:10px}
+.fr-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fr-steps > div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 14px;min-height:96px}
+.fr-steps span{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:14px;align-items:center;justify-content:center;margin-bottom:8px}
+.fr-steps b{display:block;font-size:16.5px;line-height:1.4}
+.fr-steps small{display:block;font-size:14px;color:var(--ink-2)}
+.fr-form{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink-2);line-height:1.5;margin:4px 0 6px}
+.agree input{margin-top:4px;flex:0 0 auto}
+.fr-err{color:var(--wine);font-size:14.5px;min-height:20px;margin-bottom:6px}
+
+/* 관리자 */
+.a-msg{font-size:15px;font-weight:600;color:#2E6B3A;min-height:22px;margin:-6px 0 8px}
+.a-msg.err{color:var(--wine)}
+.t-form{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.a-acts{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.a-acts button{min-width:36px;min-height:36px;font-size:14px;font-weight:700;color:var(--wine);border-radius:8px;padding:6px 8px}
+.a-acts button:disabled{opacity:.3}
+.a-item button.armed{background:var(--wine);color:#fff;border-radius:8px}
+.admin-note{background:#FFF6D6;border:1px solid #F0DC94;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-bottom:16px}
+.a-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
+.a-tabs button{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 4px;font-weight:700;font-size:15.5px}
+.a-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.a-pane{display:none}.a-pane.on{display:block}
+.upload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed rgba(138,35,50,.35);border-radius:16px;padding:22px;background:var(--paper);text-align:center;cursor:pointer;margin-bottom:12px}
+.upload b{color:var(--wine);font-size:17px}
+.upload span{font-size:14px;color:var(--ink-2)}
+.upload input{display:none}
+.field{display:grid;gap:4px;margin-bottom:10px}
+.field label{font-size:14px;font-weight:700;color:var(--ink-2)}
+.field input,.field textarea{font:inherit;font-size:16px;border:1px solid rgba(42,37,38,.2);border-radius:10px;padding:10px 12px;background:#fff;width:100%}
+.a-list{display:grid;gap:8px;margin-top:6px}
+.a-item{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px}
+.a-item .th{width:52px;height:52px;border-radius:8px;overflow:hidden;background:#E7E2DF;flex:0 0 52px}
+.a-item .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.a-item .tx{flex:1;font-size:15px;line-height:1.4}
+.a-item .tx small{display:block;color:var(--ink-2);font-size:13px}
+.a-item button{font-size:14px;font-weight:700;color:var(--wine);padding:8px}
+
+/* 하단 정보 */
+footer{padding:26px 20px 20px;font-size:13.5px;line-height:1.75;color:#8c8285;border-top:1px solid var(--line)}
+footer b{color:var(--ink-2)}
+footer a{text-decoration:underline}
+body.sub footer{display:none}
+
+/* 하단 고정 버튼 */
+.dock{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+  padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.dock a,.dock button{font-weight:700;font-size:15.5px;letter-spacing:-.02em;border-radius:12px;min-height:52px;display:flex;align-items:center;justify-content:center}
+.d-kakao{background:#FEE500;color:#3A1D1D;gap:7px}
+.d-call{background:var(--wine);color:#fff}
+.d-apply{background:var(--ink);color:#fff}
+.dock .kk{width:18px;height:18px;flex-basis:18px}
+.call-pop{position:fixed;left:0;right:0;bottom:86px;max-width:456px;margin:0 auto;z-index:61;background:var(--paper);border-radius:18px;box-shadow:0 20px 50px -10px rgba(0,0,0,.35);padding:12px;display:none}
+.call-pop.open{display:grid;gap:8px}
+.call-pop a{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:12px;background:var(--soft);font-weight:700}
+.call-pop a span{color:var(--wine)}
+</style>
+</head>
+<body data-home="E">
+<div class="app">
+
+<header>
+  <a href="#" class="logo" aria-label="아르떼스피치 처음으로"><img class="c" src="img/logo.png" alt="아르떼스피치"><img class="w" src="img/logo-white.png" alt="아르떼스피치"></a>
+  <div class="sub-bar">
+    <button class="back" id="backBtn" type="button">← 뒤로</button>
+    <div class="ttl" id="subTitle"></div>
+    <a class="home" href="#">처음으로</a>
+  </div>
+</header>
+
+<!-- ================= 첫 화면 ================= -->
+<div class="view on" id="v-home">
+
+  <!-- 시안 A -->
+  <div class="home-var home-a">
+    <div class="cover-a">
+      <div class="tagline">스피치/면접 대표 브랜드, 아르떼스피치</div>
+      <div class="home-h1">목소리에<br>자신감을 더하다</div>
+      <p>1:1 맞춤 수업부터 그룹수업까지<br>창원점 · 대구점 · 양산점</p>
+    </div>
+    <div class="menu-list" data-menu="list"></div>
+  </div>
+
+  <!-- 새 시안 1 (D) -->
+  <div class="home-var home-d">
+    <div class="cover-d">
+      <div class="tagline">스피치/면접 대표 브랜드, 아르떼스피치</div>
+      <div class="serif">목소리에<br><em>자신감</em>을<br>더하다.</div>
+      <p>1:1 맞춤 수업부터 그룹수업까지<br>창원 · 대구 · 양산</p>
+    </div>
+    <div class="rows" data-menu="rows"></div>
+  </div>
+
+  <!-- 새 시안 2 (E) -->
+  <div class="home-var home-e">
+    <div class="cover-e">
+      <img class="big-logo" src="img/logo.png" alt="아르떼스피치">
+      <div class="tagline">스피치/면접 대표 브랜드</div>
+      <div class="home-h1">목소리에 자신감을 더하다</div>
+      <p>1:1 맞춤 수업 · 그룹수업 · 창원 · 대구 · 양산</p>
+    </div>
+    <div class="menu-list" data-menu="list"></div>
+  </div>
+
+  <!-- 새 시안 3 (F) -->
+  <div class="home-var home-f">
+    <div class="cover-f">
+      <div class="wave-card">
+        <div class="wave" aria-hidden="true"><span style="height:18px;animation-delay:0.00s"></span><span style="height:30px;animation-delay:0.10s"></span><span style="height:46px;animation-delay:0.20s"></span><span style="height:62px;animation-delay:0.30s"></span><span style="height:40px;animation-delay:0.40s"></span><span style="height:70px;animation-delay:0.50s"></span><span style="height:84px;animation-delay:0.60s"></span><span style="height:56px;animation-delay:0.70s"></span><span style="height:36px;animation-delay:0.80s"></span><span style="height:64px;animation-delay:0.90s"></span><span style="height:78px;animation-delay:1.00s"></span><span style="height:50px;animation-delay:1.10s"></span><span style="height:30px;animation-delay:1.20s"></span><span style="height:58px;animation-delay:1.30s"></span><span style="height:72px;animation-delay:1.40s"></span><span style="height:44px;animation-delay:0.15s"></span><span style="height:26px;animation-delay:0.35s"></span><span style="height:52px;animation-delay:0.55s"></span><span style="height:68px;animation-delay:0.75s"></span><span style="height:38px;animation-delay:0.95s"></span><span style="height:22px;animation-delay:1.15s"></span><span style="height:14px;animation-delay:1.35s"></span></div>
+        <div class="tagline">스피치/면접 대표 브랜드, 아르떼스피치</div>
+        <div class="home-h1">목소리에<br>자신감을 더하다</div>
+        <p>1:1 맞춤 수업 · 그룹수업<br>창원 · 대구 · 양산</p>
+      </div>
+    </div>
+    <div class="pills" data-menu="pills"></div>
+  </div>
+
+</div>
+
+<!-- ================= 회사소개 ================= -->
+<div class="view" id="v-about" data-title="회사소개" data-parent="">
+  <h2>아르떼스피치를<br>소개합니다</h2>
+  <p class="lead">궁금한 내용을 눌러 보세요.</p>
+  <div class="list">
+    <a href="#greet"><div class="t"><b>인사말</b><span>아르떼스피치가 시작된 이야기</span></div><i>→</i></a>
+    <a href="#teachers"><div class="t"><b>강사소개</b><span>강사별 경력 · 이력</span></div><i>→</i></a>
+    <a href="#map"><div class="t"><b>오시는 길</b><span>창원점 · 대구점 · 양산점</span></div><i>→</i></a>
+  </div>
+</div>
+
+<div class="view" id="v-greet" data-title="인사말" data-parent="about">
+  <div class="card letter">
+    <p>말을 잘 못한다는 이유로 손해를 보는 사람은 없어야 한다.<br>아르떼스피치는 이 마음에서 시작했습니다.</p>
+    <p>사실 저도 말 앞에서 작아지던 사람이었습니다. 하고 싶은 말은 머릿속에 가득한데 막상 입을 열면 목소리가 떨리고, 준비한 말은 자꾸 엉뚱한 곳으로 흘러갔습니다. 제대로 전하지 못한 아쉬움을 안고 돌아선 날도 많았습니다.</p>
+    <p>그래서 연습했습니다. 소리 내어 읽고, 제 목소리를 듣고, 고치고 또 고쳤습니다. 하루아침에 달라지지는 않았지만, 꾸준히 쌓인 시간은 분명히 저를 바꿔 놓았습니다. 떨리던 목소리에 힘이 생겼고, 사람들 앞에 서는 일이 더 이상 두렵지 않게 되었습니다.</p>
+    <p>그 경험이 있기에 저는 믿습니다. 말하기는 타고나는 재능이 아니라 훈련으로 길러지는 힘이라는 것을요. 제가 그랬던 것처럼, 지금 이 글을 읽고 계신 여러분도 분명히 달라질 수 있습니다.</p>
+    <p>목소리는 분명히 바뀔 수 있습니다. 대화는 더 똑똑하고 세련되게 할 수 있습니다. 무대공포증은 반드시 좋아질 수 있고, 면접에서도 두려움 없이 나를 보여줄 수 있습니다.</p>
+    <p>벽을 눕히면 다리가 되듯이, 여러분 앞을 막고 있던 소통의 벽이 마음과 마음을 잇는 다리가 될 수 있도록 언제나 곁에서 함께하겠습니다.</p>
+    <p class="sign">아르떼스피치 대표 <span class="script">Kim Mi Ryung</span></p>
+  </div>
+</div>
+
+<div class="view" id="v-teachers" data-title="강사소개" data-parent="about">
+  <p class="lead" style="margin-bottom:16px">강사를 누르면 자세한 이력을 볼 수 있어요.</p>
+  <div class="teachers" id="tList"><div class="empty">불러오는 중…</div></div>
+</div>
+
+<div class="view" id="v-map" data-title="오시는 길" data-parent="about">
+  <div class="branch">
+    <h3>창원점</h3>
+    <p>경상남도 창원시 성산구 상남동 12-3<br>나이스빌딩 303호<br>0507-1364-9173</p>
+    <div class="row">
+      <a class="btn btn-wine" href="tel:050713649173">전화하기</a>
+      <a class="btn btn-line" href="https://map.naver.com/p/search/창원시 성산구 상남동 12-3 나이스빌딩" target="_blank" rel="noopener">지도 보기</a>
+    </div>
+  </div>
+  <div class="branch">
+    <h3>대구점</h3>
+    <p>대구광역시 중구 봉산문화길 10<br>은성빌딩 2층<br>0507-1376-0773</p>
+    <div class="row">
+      <a class="btn btn-wine" href="tel:050713760773">전화하기</a>
+      <a class="btn btn-line" href="https://map.naver.com/p/search/대구 중구 봉산문화길 10 은성빌딩" target="_blank" rel="noopener">지도 보기</a>
+    </div>
+  </div>
+  <div class="branch">
+    <h3>양산점 <span class="badge">초등/중등 전문센터</span></h3>
+    <p>경상남도 양산시 물금읍 범구로 23<br>오스타프라자 404호<br>0507-1381-9173</p>
+    <div class="row">
+      <a class="btn btn-wine" href="tel:050713819173">전화하기</a>
+      <a class="btn btn-line" href="https://map.naver.com/p/search/양산시 물금읍 범구로 23 오스타프라자" target="_blank" rel="noopener">지도 보기</a>
+    </div>
+  </div>
+  <p class="small" style="padding:0 4px">대면상담은 예약제로 운영해요. 방문 전에 꼭 연락 주세요.</p>
+</div>
+
+<!-- ================= 수업안내 ================= -->
+<div class="view" id="v-class" data-title="수업안내" data-parent="">
+  <h2>어떤 수업을<br>찾으세요?</h2>
+  <p class="lead">과목을 누르면 수업 내용과 수강료를 볼 수 있어요.</p>
+  <div class="list">
+    <a href="https://miri987-hub.github.io/arte_speech_info/"><div class="t"><b>스피치 수업</b><span>보이스 · 발표 · 대화 · 그룹반</span></div><i>→</i></a>
+    <a href="https://miri987-hub.github.io/arte_inter_info/"><div class="t"><b>면접 수업</b><span>공무원 · 공기업 · 기업 · 입시</span></div><i>→</i></a>
+    <a href="#special"><div class="t"><b>특화교육</b><span>아나운서 · 사회자 · 강사양성 외</span></div><i>→</i></a>
+  </div>
+  <div class="list" style="margin-top:12px">
+    <a href="#news"><div class="t"><b>학원소식</b><span>수업모습 · 합격소식</span></div><i>→</i></a>
+    <a href="#apply"><div class="t"><b>수업 신청하기</b><span>신청 방법 · 온라인 신청서</span></div><i>→</i></a>
+  </div>
+</div>
+
+<div class="view" id="v-special" data-title="특화교육" data-parent="class">
+  <p class="lead" style="margin-bottom:16px">방송·진행·강의를 꿈꾸는 분을 위한 전문 과정이에요. 과정을 누르면 커리큘럼을 볼 수 있어요.</p>
+  <div class="list" id="spList"></div>
+</div>
+
+<div class="view" id="v-sp" data-title="" data-parent="special"><div id="spBody"></div></div>
+
+<div class="view" id="v-news" data-title="학원소식" data-parent="class">
+  <div class="seg" id="newsSeg">
+    <button type="button" class="on" data-k="class">수업모습</button>
+    <button type="button" data-k="pass">합격소식</button>
+  </div>
+  <div id="passBox" hidden>
+    <p class="pass-note">아래는 <b>2026년 합격소식</b>이에요. 지난 합격소식은 연도별로 모아 두었어요.</p>
+    <div class="pass-years">
+      <a class="btn btn-plain" href="https://blog.naver.com/miri987/224143987491" target="_blank" rel="noopener">2025 합격소식 바로가기 ↗</a>
+      <a class="btn btn-plain" href="https://blog.naver.com/miri987/223720208982" target="_blank" rel="noopener">2024 합격소식 바로가기 ↗</a>
+    </div>
+    <a class="btn btn-line" style="margin-bottom:16px" href="https://www.instagram.com/arte_interview/" target="_blank" rel="noopener">모든 합격소식 보기 ↗</a>
+  </div>
+  <div class="gallery" id="gallery"><div class="empty">불러오는 중…</div></div>
+  <button class="btn btn-plain" type="button" id="moreNews" style="margin-top:12px" hidden>사진 더 보기</button>
+</div>
+
+<div class="view" id="v-apply" data-title="수업 신청" data-parent="class">
+  <p class="lead">아래 순서대로 진행해 주세요.</p>
+
+  <div class="apply-step">
+    <div class="hd"><div class="n">1</div><div><h3>수업 고르기</h3><p>듣고 싶은 수업의 내용과 수강료를 먼저 확인해 주세요.</p></div></div>
+    <div class="stack">
+      <a class="btn btn-plain" href="https://miri987-hub.github.io/arte_speech_info/">스피치 수업 안내 →</a>
+      <a class="btn btn-plain" href="https://miri987-hub.github.io/arte_inter_info/">면접 수업 안내 →</a>
+      <a class="btn btn-plain" href="#special">특화교육 안내 →</a>
+    </div>
+  </div>
+
+  <div class="apply-step">
+    <div class="hd"><div class="n">2</div><div><h3>온라인 신청서 작성</h3><p>고른 수업의 신청서를 작성해 제출해 주세요.</p></div></div>
+    <div class="stack">
+      <a class="btn btn-check" href="https://naver.me/5lfs6krt" target="_blank" rel="noopener">✅&nbsp; 스피치 온라인 신청서</a>
+      <a class="btn btn-check" href="https://naver.me/F40gKaUT" target="_blank" rel="noopener">✅&nbsp; 면접 온라인 신청서</a>
+    </div>
+  </div>
+
+  <div class="apply-step">
+    <div class="hd"><div class="n">3</div><div><h3>카카오톡으로 접수 완료 알리기</h3><p>신청서를 제출한 뒤 카카오톡 채널에 아래 문구를 남겨 주세요. 확인 후 상담 일정을 안내해 드려요.</p></div></div>
+    <div class="say">“온라인 접수 완료했습니다”<button type="button" class="copy-mini" id="copyBtn" aria-label="문구 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>복사</button></div>
+    <div class="stack">
+      <a class="btn btn-kakao" href="http://pf.kakao.com/_jyPCT" target="_blank" rel="noopener"><svg class="kk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 5.9l-.9 3.6c-.1.3.3.6.6.4l4.2-2.8h.9c5 0 9-3.1 9-7s-4-7.1-9-7.1z"/></svg>카카오톡으로 접수 완료 알리기</a>
+    </div>
+    <div class="copied" id="copied"></div>
+  </div>
+</div>
+
+<!-- ================= 가맹문의 ================= -->
+<div class="view" id="v-franchise" data-title="가맹문의" data-parent="">
+  <h2>아르떼스피치와<br>함께할 파트너를 찾습니다</h2>
+  <p class="lead">창업 준비부터 오픈 후 운영까지 본사가 함께합니다.</p>
+
+  <div class="sec-t">차별화된 가맹 시스템</div>
+  <div class="fr-list">
+    <div><span class="no">1</span><div><b>창업부터 운영까지 상세 안내</b><small>학원 창업 방법부터 수강생 관리, 코칭법까지 학원 운영 전반을 안내해요</small></div></div>
+    <div><span class="no">2</span><div><b>지점별 특화 시스템</b><small>원장님의 강점에 맞춘 지점별 특화 시스템을 안내해요</small></div></div>
+    <div><span class="no">3</span><div><b>과목별 맞춤 교육 지원</b><small>스피치 · 면접 과목별 맞춤 교육</small></div></div>
+    <div><span class="no">4</span><div><b>함께하는 상권 분석</b></div></div>
+    <div><span class="no">5</span><div><b>인테리어 조언</b></div></div>
+    <div><span class="no">6</span><div><b>가맹 교육 및 커리큘럼 코칭</b></div></div>
+    <div><span class="no">7</span><div><b>홍보 방법 상세 교육 및 관리</b></div></div>
+    <div><span class="no">8</span><div><b>철저한 가맹점 관리</b><small>홍보 · 수강생 · 강사 관리</small></div></div>
+  </div>
+  <p class="fr-note">현재 스피치·면접 학원을 운영 중인 원장님도 아르떼스피치로 전환할 수 있어요.</p>
+
+  <div class="sec-t" style="margin-top:28px">가맹 절차</div>
+  <div class="fr-steps">
+    <div><span>1</span><b>가맹 상담</b><small>전화 또는 대면</small></div>
+    <div><span>2</span><b>상권 분석 및 회의</b></div>
+    <div><span>3</span><b>가맹계약서 검토</b><small>14일</small></div>
+    <div><span>4</span><b>계약 체결</b></div>
+    <div><span>5</span><b>인테리어 점검 및<br>프로그램 교육</b></div>
+    <div><span>6</span><b>오픈 대비 마케팅</b></div>
+  </div>
+
+  <div class="sec-t" style="margin-top:28px">가맹 문의하기</div>
+  <form class="fr-form" id="frForm" novalidate>
+    <p class="small" style="margin-bottom:14px">가맹 문의는 이메일로만 받고 있어요. 아래 내용을 작성하고 보내기를 누르면 메일 앱이 열려요. 본사에서 확인한 뒤 연락드립니다.</p>
+    <div class="field"><label for="frName">이름 *</label><input id="frName" placeholder="이름" autocomplete="name"></div>
+    <div class="field"><label for="frTel">연락처 *</label><input id="frTel" inputmode="numeric" placeholder="'-' 없이 숫자로만 입력해 주세요" autocomplete="tel"></div>
+    <div class="field"><label for="frMail">이메일 *</label><input id="frMail" type="email" placeholder="예) arte@gmail.com" autocomplete="email"></div>
+    <div class="field"><label for="frArea">희망 지역 *</label><input id="frArea" placeholder="예) 경상남도 김해시"></div>
+    <div class="field"><label for="frMsg">문의 내용 *</label><textarea id="frMsg" rows="6" placeholder="예) 현재 김해에서 스피치 학원을 운영하고 있습니다. 아르떼스피치로 전환하고 싶은데, 가맹 절차와 비용이 궁금합니다. 평일 오후에 통화 가능합니다."></textarea></div>
+    <label class="agree"><input type="checkbox" id="frAgree"> 가맹 문의 답변을 위해 위 개인정보를 수집·이용하는 데 동의합니다. 목적이 끝나면 바로 파기합니다.</label>
+    <p class="fr-err" id="frErr"></p>
+    <button class="btn btn-wine" type="submit">이메일로 문의 보내기</button>
+    <p class="small" style="margin-top:10px;text-align:center">메일 앱이 열리지 않으면 <b style="font-weight:600">miri987@naver.com</b>으로 직접 보내 주세요.</p>
+  </form>
+</div>
+
+<!-- ================= 관리자 ================= -->
+<div class="view" id="v-admin" data-title="관리자" data-parent="">
+  <div id="lock" class="card" style="text-align:center;padding:30px 22px">
+    <h3 style="margin-bottom:6px">관리자 로그인</h3>
+    <p class="small" style="margin-bottom:16px">비밀번호를 입력해 주세요.</p>
+    <form id="lockForm" autocomplete="off">
+      <input id="pw" type="password" aria-label="비밀번호" autocapitalize="off" autocorrect="off" spellcheck="false" style="font:inherit;font-size:17px;width:100%;border:1px solid rgba(42,37,38,.2);border-radius:12px;padding:13px 14px;margin-bottom:10px;text-align:center">
+      <label style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;color:var(--ink-2);margin:-2px 0 12px"><input type="checkbox" id="pwShow"> 비밀번호 보기</label>
+      <button class="btn btn-wine" type="submit">들어가기</button>
+    </form>
+    <p id="pwMsg" style="color:var(--wine);font-size:15px;margin-top:10px;min-height:22px"></p>
+  </div>
+  <div id="adminBody" hidden>
+  <div class="admin-note">여기서 올리거나 고치고 지운 내용은 <b>홈페이지에 바로 반영</b>돼요.</div>
+  <p class="a-msg" id="aMsg" role="status"></p>
+  <div class="a-tabs" id="aTabs">
+    <button type="button" class="on" data-p="class">수업모습</button>
+    <button type="button" data-p="pass">합격소식</button>
+    <button type="button" data-p="tch">강사</button>
+  </div>
+
+  <div class="a-pane on" id="a-class">
+    <div class="field"><label for="cap-class">사진 설명 (선택, 먼저 적고 사진을 고르세요)</label><input id="cap-class" placeholder="예: 공무원 면접 실전 연습"></div>
+    <label class="upload"><b>＋ 수업 사진 올리기</b><span>여러 장을 한 번에 고를 수 있어요</span><input type="file" accept="image/*" multiple data-k="class"></label>
+    <div class="a-list" id="al-class"></div>
+  </div>
+  <div class="a-pane" id="a-pass">
+    <div class="field"><label for="cap-pass">사진 설명 (선택, 먼저 적고 사진을 고르세요)</label><input id="cap-pass" placeholder="예: 한국전력공사 최종 합격"></div>
+    <label class="upload"><b>＋ 합격 사진 올리기</b><span>합격 인증 사진, 후기 캡처 등</span><input type="file" accept="image/*" multiple data-k="pass"></label>
+    <div class="a-list" id="al-pass"></div>
+  </div>
+  <div class="a-pane" id="a-tch">
+    <div class="t-form" id="tForm">
+      <h3 id="tFormTitle" style="font-size:17px;margin-bottom:10px">새 강사 추가</h3>
+      <div class="field"><label for="tn">이름 *</label><input id="tn"></div>
+      <div class="field"><label for="tr">직책</label><input id="tr" placeholder="예: 소속 강사, 창원점 원장"></div>
+      <div class="field"><label for="to">한 줄 소개</label><input id="to" placeholder="예: 前 KBS 리포터"></div>
+      <div class="field"><label for="tc">경력 · 이력</label><textarea id="tc" rows="7" placeholder="[주요 경력]&#10;前 ○○방송 아나운서&#10;現 ○○ 출강&#10;&#10;[합격 코칭]&#10;한국전력공사, 코레일 외 다수"></textarea>
+        <small class="small" style="font-size:13.5px">[제목]을 쓰면 그 아래 줄들이 한 묶음이 돼요. 한 줄에 하나씩 적어 주세요.</small></div>
+      <label class="upload"><b>＋ 프로필 사진</b><span id="tpName">세로 사진이 잘 어울려요</span><input type="file" accept="image/*" id="tp"></label>
+      <div class="stack">
+        <button class="btn btn-wine" type="button" id="tSave">강사 추가하기</button>
+        <button class="btn btn-plain" type="button" id="tCancel" hidden>수정 취소</button>
+      </div>
+    </div>
+    <div class="small" style="margin:18px 0 6px">▲▼로 홈페이지에 보이는 순서를 바꿀 수 있어요.</div>
+    <div class="a-list" id="al-tch"></div>
+  </div>
+  <button class="btn btn-line" type="button" id="logout" style="margin-top:20px">로그아웃</button>
+  </div>
+</div>
+
+<footer>
+  스피치/면접 대표 브랜드, 아르떼스피치<br>
+  대표자 김미령 · 사업자등록번호 151-93-00858<br>
+  <b>창원점</b> 학원등록 제2110호 · 0507-1364-9173<br>
+  <b>대구점</b> 학원등록 제5726호 · 0507-1376-0773<br>
+  <b>양산점</b> 초등/중등 전문센터 · 학원등록 제2249호 · 0507-1381-9173<br>
+  이메일 miri987@naver.com · <a href="#admin">관리자</a><br>
+  © ABLE ARTE SPEECH Academy
+</footer>
+
+</div><!-- .app -->
+
+<div class="call-pop" id="callPop">
+  <a href="tel:050713649173">창원점 <span>0507-1364-9173</span></a>
+  <a href="tel:050713760773">대구점 <span>0507-1376-0773</span></a>
+  <a href="tel:050713819173">양산점 · 초등/중등 <span>0507-1381-9173</span></a>
+</div>
+<div class="dock">
+  <a class="d-apply" href="#apply">수업 신청</a>
+  <a class="d-kakao" href="http://pf.kakao.com/_jyPCT" target="_blank" rel="noopener"><svg class="kk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 5.9l-.9 3.6c-.1.3.3.6.6.4l4.2-2.8h.9c5 0 9-3.1 9-7s-4-7.1-9-7.1z"/></svg>카톡 상담</a>
+  <button class="d-call" id="callBtn" type="button">전화 상담</button>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="sheet-head"><img id="sImg" alt=""><div><div class="role" id="sRole"></div><div class="nm" id="sName"></div></div><button class="x" id="sClose" type="button" aria-label="닫기">×</button></div>
+  <div class="sheet-body" id="sBody"></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== 첫 화면 메뉴 ===== */
+const IC={
+ mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ home:'<svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>',
+ star:'<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
+ pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+};
+const MENU=[
+ {t:'수업안내',s:'스피치 · 면접 · 특화교육 · 신청',h:'#class',ic:'mic',main:1},
+ {t:'회사소개',s:'인사말 · 강사소개 · 오시는 길',h:'#about',ic:'home'},
+ {t:'에이전시',s:'사회 · 방송 · 출강 섭외',h:'http://www.arteagency.kr/',ic:'star',ext:1},
+ {t:'가맹문의',s:'지역 파트너 모집',h:'#franchise',ic:'pin'}
+];
+const ext=m=>m.ext?' target="_blank" rel="noopener"':'';
+document.querySelectorAll('[data-menu="list"]').forEach(el=>el.innerHTML=MENU.map(m=>
+ `<a href="${m.h}"${ext(m)}><div class="ico">${IC[m.ic]}</div><div class="t"><b>${m.t}</b><span>${m.s}</span></div><i>${m.ext?'↗':'→'}</i></a>`).join(''));
+document.querySelectorAll('[data-menu="rows"]').forEach(el=>el.innerHTML=MENU.map(m=>
+ `<a href="${m.h}"${ext(m)}><b>${m.t}</b><span>${m.s}</span><i>${m.ext?'↗':'→'}</i></a>`).join(''));
+document.querySelectorAll('[data-menu="pills"]').forEach(el=>el.innerHTML=MENU.map(m=>
+ `<a href="${m.h}"${ext(m)} class="${m.main?'main':''}">${m.t}${m.ext?' ↗':''}</a>`).join('')+'<small>수업안내에서 스피치 · 면접 · 특화교육 · 신청을 볼 수 있어요</small>');
+document.querySelectorAll('[data-menu="tiles"]').forEach(el=>el.innerHTML=MENU.map(m=>
+ `<a href="${m.h}"${ext(m)} class="${m.main?'main':''}"><div class="ico">${IC[m.ic]}</div><div><b>${m.t}${m.ext?' ↗':''}</b><span>${m.s}</span></div></a>`).join(''));
+
+
+/* ===== 특화교육 ===== */
+const SPECIAL={
+ announcer:{t:'아나운서 과정',s:'아나운서·앵커·리포터 준비',
+  who:['아나운서, 앵커, 리포터 등 전문 방송인을 준비하는 분','전 장르 방송 스킬을 배우고 싶은 분','방송인의 탄탄한 기본기를 익히고 싶은 분','행사 진행에 필요한 아나운서 발음·발성을 배우고 싶은 분'],
+  intro:'아나운서 공채 전문가 박은주 아나운서가 확실한 노하우와 세심한 케어로 ‘실패’와 ‘시간’을 줄여 드립니다. 준비 과정에서 얻는 신뢰감 주는 목소리, 호감 가는 말솜씨, 정돈된 인상은 어떤 길을 가든 평생의 자산이 됩니다.',
+  wk:[['0주차','개강 전 연습','사전 설문 · 개인별 오디오 진단을 위한 대본 연습'],
+   ['1주차','바르고 정확한 발음','아나운서 준비 5가지 실천 사항 · 호흡과 발성 · 표준발음법'],
+   ['2주차','1분 스피치와 뉴스','1분 스피치 실습 · 장음과 하강조 · 기본 어조 · 뉴스 리딩'],
+   ['3주차','뉴스 집중 연습 · 자기소개','뉴스 읽는 자세와 인사법 · 나를 각인시키는 자기소개'],
+   ['4주차','MC와 DJ','자연스러운 MC 리딩 · DJ 리딩 이해와 실습'],
+   ['5주차','현장 리포팅','현장 리포팅과 강조 기법 · 호흡·발성·발음 복습'],
+   ['6주차','기상 캐스터 · 시황 캐스터','기상예보 이론과 제스처 · 시황 멘트 요령'],
+   ['7주차','특강: 이미지 메이킹 · 공채 준비','스타일링 원칙 · 프로필 · 이력서와 자기소개서 점검'],
+   ['8주차','스포츠 앵커 · 내레이션','전 장르 최종 점검 · 수료식']],
+  perk:[['수료증 2종','아르떼스피치 · STN방송아카데미 수료증'],['우수 수료자 소속 기회','아르떼 E&M 에이전시 · 아트에듀 이엔티 소속 홍보'],['퍼스널 브랜딩 정보','프로필, 헤어메이크업, 홍보물 제휴처 정보 공유']]},
+ mc:{t:'전문사회자 과정',s:'행사·예식 MC 진행',
+  who:['행사 진행이 두렵거나 어려운 분','직장·단체에서 사회를 볼 일이 많은 분','전문 사회자를 직업으로 삼고 싶은 분','현직 MC로 진행 실력을 높이고 싶은 분'],
+  intro:'청중의 마음을 사고, 주최 측이 다시 부르고 싶은 MC가 되는 기술을 배웁니다. 행사별 시나리오와 상황별 멘트를 갖추고, 시나리오 수정·대필로 수익을 내는 방법까지 알려 드립니다.',
+  wk:[['0주차','개강 전 연습','발성·발음·진행 스타일 진단을 위한 대본 사전 연습'],
+   ['1주차','캠페인 · 전시 개막식','내빈 소개 · 축사 전후 멘트 · 럭키 드로우 진행'],
+   ['2주차','수료식 · 착공식 · 준공식','오프닝과 클로징 만들기 · 실전 애드리브'],
+   ['3주차','콘서트 · 연주회 · 이취임식','브릿지 · 소개 멘트 · 돌발 상황 대처'],
+   ['4주차','콘퍼런스 · 시상식','시나리오 수정 · 질의응답 진행 · 인터뷰 스킬'],
+   ['5주차','발표회 · 낭독 · 대독','행사 MC 보이스 총정리 · 진행 순서와 매너'],
+   ['6주차','송년회 · 동창회 · 어린이 행사','멘트·시나리오 의뢰 작업 예시 · 수료']],
+  perk:[['수료증 및 확인서 2종','아르떼스피치 · 박은주 아나운서 스피치'],['우수 수료자 소속 기회','아르떼스피치 · 아트에듀 이엔티 소속 홍보'],['MC 퍼스널 브랜딩 정보','프로필, 헤어메이크업, 홍보물 제휴처 정보 공유']]},
+ instructor:{t:'스피치강사 양성과정',s:'스피치·CS 전문 강사 준비',
+  who:['행사 진행자, 사회자를 준비하는 분','아나운서·기자·리포터 등 방송 언론인을 꿈꾸는 분','CS 강사, 스피치 전문 강사를 준비하는 분'],
+  intro:'강의법부터 시범 강의, 피드백까지 실제 강단에 설 수 있도록 단계별로 준비합니다. 과정을 마치면 아르떼스피치 스피치강사 양성과정 수료증을 드리며, 희망하시는 분께는 아르떼스피치 강사 면접 기회도 드립니다.',
+  perk:[['수료증 발급','아르떼스피치 스피치강사 양성과정 수료증'],['강사 면접 기회','희망자에 한해 아르떼스피치 강사 면접 기회 제공']],
+  wk:[['1','보이스트레이닝 강의법 Ⅰ',''],['2','보이스트레이닝 강의법 Ⅱ',''],['3','보이스 시범강의 및 피드백',''],['4','무대공포 · 발표불안 코칭',''],['5','말의 기법 · PT 기법',''],['6','시범 강의 및 피드백',''],['7','취업면접 코칭 Ⅰ',''],['8','취업면접 코칭 Ⅱ',''],['9','취업면접 시범강의 및 피드백',''],['10','테스트 · 수료증 발급','']]},
+ campaign:{t:'선거 · 연설 교육',s:'선거 출마자 연설 코칭',
+  who:['선거 연설문 코칭이나 작성이 필요한 분','의원, 단체장, 총장 등 각종 선거에 출마하는 분','초·중·고등학교 선거에 나가는 학생','선거에 맞는 보이스와 바디랭귀지를 갖추고 싶은 분'],
+  intro:'선거 연설문 코칭과 함께 신뢰를 주는 보이스, 바디랭귀지를 1:1로 코칭합니다. 수업 횟수는 일정에 맞춰 고를 수 있어요.'},
+ cs:{t:'CS 강의',s:'사업장 서비스 교육 출강',
+  who:['고객 응대 서비스 교육이 필요한 사업장','영업 스킬이 필요한 사업장','직원 간 비즈니스 매너 교육이 필요한 곳'],
+  intro:'병원, 요식업, 뷰티, 카페, 기업 등 고객을 만나는 사업장을 위한 서비스 교육입니다. 필요하면 강사가 시크릿 커스터머로 먼저 방문해 현재 서비스 상태를 확인하고, 그에 맞춘 강의를 진행합니다. 강의는 사업장으로 찾아가는 방식과 학원으로 찾아오는 방식 중에서 고를 수 있어요.',
+  apply:'https://naver.me/GBv9QnJD'}
+};
+$('spList').innerHTML=Object.entries(SPECIAL).map(([k,c])=>`<a href="#sp-${k}"><div class="t"><b>${c.t}</b><span>${c.s}</span></div><i>→</i></a>`).join('');
+function renderSP(k){
+  const c=SPECIAL[k]; if(!c) return false;
+  $('v-sp').dataset.title=c.t;
+  let h=`<div class="sec"><div class="sec-t">이런 분께 추천해요</div><div class="who">${c.who.map(x=>`<div>${x}</div>`).join('')}</div></div>`;
+  h+=`<div class="sec"><div class="sec-t">과정 소개</div><div class="intro">${c.intro}</div></div>`;
+  if(c.wk) h+=`<div class="sec"><div class="sec-t">커리큘럼</div><div class="weeks">${c.wk.map(w=>`<div class="wk"><div class="no">${/^\d+$/.test(w[0])?w[0]+'회':w[0]}</div><div><b>${w[1]}</b>${w[2]?`<span>${w[2]}</span>`:''}</div></div>`).join('')}</div></div>`;
+  if(c.perk) h+=`<div class="sec"><div class="sec-t">수강생 특전</div><div class="perk">${c.perk.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div></div>`;
+  if(c.apply) h+=`<a class="btn btn-wine" style="margin-bottom:10px" href="${c.apply}" target="_blank" rel="noopener">외부강의 신청 바로가기</a>`;
+  h+=`<p class="small" style="margin-bottom:12px">수강료와 일정은 상담 때 자세히 안내해 드려요.</p><a class="btn btn-kakao" href="http://pf.kakao.com/_jyPCT" target="_blank" rel="noopener"><svg class="kk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 5.9l-.9 3.6c-.1.3.3.6.6.4l4.2-2.8h.9c5 0 9-3.1 9-7s-4-7.1-9-7.1z"/></svg>카카오톡으로 상담하기</a>`;
+  $('spBody').innerHTML=h; return true;
+}
+
+/* ===== Supabase 연결 (사진·강사 정보는 여기서 불러오고 저장해요) ===== */
+const SB='https://cpxlmgmcmsjznwjxfhgc.supabase.co', SBK='sb_publishable_nrqFXM7Da0_-6zyRP4X8Hw_zbWaCJwL', ADMIN='admin@artespeech.com';
+const pub=p=>SB+'/storage/v1/object/public/homepage/'+p;
+let SESSION=null; try{SESSION=JSON.parse(sessionStorage.getItem('arteAdminSession')||'null')}catch(e){}
+if(SESSION&&SESSION.exp<Date.now()) SESSION=null;
+async function api(path,opt={},auth=false){
+  const headers={apikey:SBK,...(opt.headers||{})};
+  if(auth){ if(!SESSION) throw new Error('login'); headers.Authorization='Bearer '+SESSION.t; }
+  const r=await fetch(SB+path,{...opt,headers});
+  if(r.status===401||r.status===403){ if(auth){logoutAdmin('로그인이 만료됐어요. 다시 로그인해 주세요.');} throw new Error('auth '+r.status); }
+  if(!r.ok) throw new Error(r.status+' '+(await r.text()).slice(0,200));
+  const t=await r.text(); return t?JSON.parse(t):null;
+}
+
+/* ===== 학원소식 ===== */
+const U="http://www.artespeech.com/upload_files/";
+const NEWS={
+ class:['20261116013522i0.jpg','20261110061018i0.jpg','20261029041948i0.jpg','20261026084148i0.jpg','20261020032442i0.jpg','20261014033125i0.jpg'].map(f=>({img:U+f,cap:''})),
+ pass:[]
+};
+let newsKey='class', newsLimit=24;
+function renderNews(){
+  const all=NEWS[newsKey], arr=all.slice(0,newsLimit);
+  $('moreNews').hidden=all.length<=newsLimit;
+  $('moreNews').textContent=`사진 더 보기 (${all.length-arr.length}장 남음)`;
+  $('passBox').hidden=newsKey!=='pass';
+  $('gallery').innerHTML=arr.length?arr.map(n=>`<figure><div class="im"><img loading="lazy" src="${esc(n.img)}" alt="${esc(n.cap||'학원소식')}"></div><figcaption>${esc(n.cap)}</figcaption></figure>`).join('')
+   :`<div class="empty">${newsKey==='pass'?'합격소식이 곧 올라와요.':'사진이 곧 올라와요.'}</div>`;
+}
+$('moreNews').onclick=()=>{newsLimit+=24;renderNews();};
+document.querySelectorAll('#newsSeg button').forEach(b=>b.onclick=()=>{newsKey=b.dataset.k;newsLimit=24;document.querySelectorAll('#newsSeg button').forEach(x=>x.classList.toggle('on',x===b));renderNews();});
+/* 처음엔 Supabase에서 불러온 뒤 그려요 */
+
+/* ===== 강사 ===== */
+const P = "http://www.artespeech.com/upload_files/";
+const TEACHERS = [
+ {name:"하한나", role:"대구점 원장", img:P+"profile20230303013430.jpg", one:"前 대구·안동MBC MC·리포터",
+  sec:{"주요 경력":["前 D사 교육/개발원장","前 K사 취업아카데미 교육강사","前 B사 이미지센터 교육팀장","前 직장인교육 R&D 교육팀장","前 대구·안동MBC MC·리포터"],
+  "합격 코칭":["공기업·공공기관·공무원: 경찰/소방, 국가직/지방직, 한국전력공사, 코레일, 한국수력원자력 외 다수","기업: 현대자동차, 삼성, 카카오, 포스코, LG, SK하이닉스 외 다수","대입: 서울대, 고려대, 경북대, 부산대, 교육대학교 외 다수"],
+  "외부출강":["SK브로드밴드, 대구지방경찰청, 공무원교육원, 경북교육청, LG유플러스 외 다수"],
+  "방송·사회":["안동MBC, 대구MBC, 포항MBC 방송 다수","티브로드, 서울경제TV 방송 다수"]}},
+ {name:"서은희", role:"창원점 원장", img:P+"profile20230306031339.jpg", one:"前 B사 교육센터 수석강사·쇼호스트",
+  sec:{"주요 경력":["前 T사 스피치학원 전임강사","前 B사 교육센터 교육팀 매니저/수석강사","前 B사 소속 쇼호스트","前 W사 고객센터 민원파트장","前 K사 인재경영팀 HRD 전문강사"],
+  "합격 코칭":["공기업·공공기관·공무원: 경남교육청, 경찰/소방, 한국전력공사, 한국수력원자력, LH 외 다수","기업: 삼성, 현대, SK하이닉스, 두산에너빌리티, 포스코, GS칼텍스 외 다수","대입·대학원·편입·고입: 고려대, 경희대, 부산대, 서울교대, 이화여대 일반대학원 외 다수"],
+  "외부출강":["국립해양박물관, 국립부산과학관, 부산소방재난본부, 울산일자리재단 외 다수"],
+  "방송·사회":["공식 행사, 시상식, 음악회, 토크쇼 사회 다수","패션·식품·이미용 등 쇼호스트 방송 다수"]}},
+ {name:"김민정", role:"부원장", img:P+"profile20230303012857.jpg", one:"채널A ‘금쪽같은 내새끼’ 스피치 컨설팅",
+  sec:{"자격":["스피치 강사, 심리상담사 1급, 커뮤니케이션전문가 1급, 프레젠테이션 전문가 1급, 이미지메이킹 1급"],
+  "합격 코칭":["기업: 삼성, 현대자동차, 포스코, SK하이닉스, LG에너지솔루션, 대한항공 외 다수","공기업·공공기관·공무원: 경찰/소방, 한국전력공사, 코레일, 대구도시철도공사 외 다수","대입·고입·편입: 고려대, 한양대 약대, 대구교대, 국군간호사관학교 외 다수"],
+  "외부출강":["대한법률구조공단, 창원 선거관리위원회, EBS Job School, 대구시교육청 산하기관 외 다수"],
+  "방송":["채널A ‘금쪽같은 내새끼’ 234회차 스피치 컨설팅 진행"]}},
+ {name:"박수민", role:"소속 강사", img:P+"profile20230306025204.jpg", one:"現 부산지방경찰청 교양강의 강사",
+  sec:{"주요 경력":["現 부산지방경찰청 교양강의 강사","現 경남경총 취업 강의 강사","現 한국폴리텍대학 인성&면접 강사","現 동의과학대 간호학과 취업면접 강사","前 P해양경찰학원 면접 강사"],
+  "합격 코칭":["공공기관·공무원: 국민연금공단, 경찰, 해양경찰, 코레일, 한국전력, 부산항만공사 외 다수","기업: SK하이닉스, 포스코, 현대, 한화에어로스페이스, 부산은행 외 다수","대입: 경북대, 고려대, 부산대, 교육대학교 외 다수"],
+  "외부출강":["부산지방경찰청, 경남경영자총협회, 창원시청, 중소벤처기업부 외 다수"]}},
+ {name:"박은주", role:"명예 강사", img:P+"profile20240214035741.jpg", one:"KNN 공채 아나운서·메인뉴스 앵커",
+  sec:{"주요 경력":["現 박은주 아나운서 스피치 대표","방송사 아나운서/앵커 공채 6회 합격","KBS한국어능력시험 1급(전국 0.06%)","아나운서 취업·보이스 저서 작가"],
+  "방송":["부산경남방송 KNN 공채 아나운서 / 메인뉴스 앵커","한국경제TV 공채 기자 겸 앵커","청주MBC·충주MBC 공채 아나운서","현대자동차·한화그룹 본사 공채 아나운서"],
+  "교육 경력":["KBS·MBC·MBN 아나운서, YTN·연합뉴스·TV조선 앵커 합격생 지도","KAIST, 숙명여대 출강, 국립현대미술관 등 도슨트 스피치 교육"],
+  "저서":["『나도 아나운서가 될 수 있다』 외 4권"]}},
+ {name:"이가영", role:"소속 강사", img:P+"profile20240221031123.jpg", one:"前 TBC 리포터 · CBS 뉴스캐스터",
+  sec:{"방송 경력":["前 TBC 리포터 (2012~2017)","前 CBS 뉴스캐스터 (2015~2018)","前 성주방송 아나운서 (2017~2019)"],
+  "외부출강":["LG전자, 경상북도 인재개발원, 경북도청, 한국해양수산연수원, 달서구청 외 다수"],
+  "사회":["치매예방강연회, 팔공산 승시축제, 한국로봇산업진흥원 기념식 등 MC"]}},
+ {name:"이소정", role:"소속 강사", img:P+"profile20250801115404.jpg", one:"결혼식 전문 사회 연 150건 이상",
+  sec:{"교육":["박은주 아나운서 아카데미 아나운서 전문 과정·스피치 강사 양성 과정 수료","아트에듀 이엔티 보이스 트레이너 전문 과정 수료"],
+  "사회 이력":["산업통상자원부 주최 AI 영상의료기기 산업육성 포럼","대구시 생명사랑 환경 축제 개회식","영천 테크노파크 개소식 외 다수","결혼식 전문 사회 (연 150건 이상)"]}},
+ {name:"허연진", role:"소속 강사", img:P+"profile20251224050944.png", one:"現 TBN경남교통방송 캐스터",
+  sec:{"주요 경력":["現 TBN경남교통방송 교통 및 기상캐스터","前 KBS창원방송총국 취재 리포터","前 한국야구위원회(KBO) 미디어 커뮤니케이션팀 기자"],
+  "합격 코칭":["공기업·공무원: 한국수력원자력, 국민연금공단, 한국전력공사, 경남교육청 외 다수","기업: SK하이닉스, 카카오, 현대자동차, LG전자, 항공사 외 다수","대입·고입·편입: 서울대, 경희대, 중앙대, 이화여대, 교육대학교 외 다수"],
+  "방송·사회":["창원KBS 제1라디오 <라이브 경남> 출연, TBN경남 MC","NC다이노스, LG세이커스 현장 취재"]}},
+ {name:"최건진", role:"소속 강사", img:P+"profile20250124010007.jpg", one:"골든메모리 MC 대표",
+  sec:{"주요 경력":["골든메모리 MC 대표","K-beauty 페스티벌 공식 아나운서","前 CMB 대구방송 ‘즐거운생활체육’ MC","前 구미대학교 사회복지학과 ‘프레젠테이션’ 교수"],
+  "외부출강":["메가젠임플란트, DGB대구은행, 대구 동구청, 구미시 공무원 외 다수"],
+  "사회":["LG디스플레이 가족행사, 삼성전자 팀빌딩, 영천 보현산별빛축제 등 MC 다수"]}},
+ {name:"신윤정", role:"소속 강사", img:P+"profile20230303013225.jpg", one:"現 H자동차 기업교육·아나운서",
+  sec:{"주요 경력":["現 H자동차 기업교육 및 아나운서","前 C사 전자 프리젠터 & 세일즈 강사","前 H백화점 인재개발원 CS강사"],
+  "쇼호스트":["LF mall 전속 쇼호스트","쿠팡라이브, 네이버·카카오 라이브커머스 쇼호스트 다수"],
+  "사회·진행":["현대자동차 비전 세미나 메인 진행 (100회 이상)","결혼식 사회 전문 MC (100건 이상)"]}},
+ {name:"김이영", role:"명예 강사", img:P+"profile20231219081141.jpg", one:"계명대학교 객원교수",
+  sec:{"주요 경력":["선거연설 코칭 · 외부강의 · 진행 전문강사","미스코리아 대구 스피치 강사","계명대학교 객원교수, 대경대학교 외래교수"],
+  "방송·사회":["대구MBC 리포터, 한국케이블TV 리포터","밀양아리랑 대축제 아나운서 (2018, 2019)","대구 드론 페스티벌 아나운서"]}}
+];
+const sheet=$('sheet'),bg=$('sheetBg');
+function openSheet(i){
+  const t=TEACHERS[i];
+  $('sImg').src=t.img;$('sRole').textContent='아르떼스피치 '+t.role;$('sName').textContent=t.name;
+  $('sBody').innerHTML=Object.entries(t.sec||{}).map(([k,v])=>`<h4>${esc(k)}</h4><ul>${(v||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')+
+   '<p style="margin-top:18px;font-size:14px;color:#8a8083">세부 이력은 출강·섭외 의뢰 시 전달드립니다.</p>';
+  bg.style.display='block';sheet.classList.add('open');sheet.scrollTop=0;document.body.style.overflow='hidden';
+}
+function closeSheet(){sheet.classList.remove('open');bg.style.display='none';document.body.style.overflow='';}
+function renderTeachers(){
+  $('tList').innerHTML=TEACHERS.map((t,i)=>`<button class="t-card" type="button" data-i="${i}"><div class="ph">${t.img?`<img loading="lazy" src="${esc(t.img)}" alt="${esc(t.name)} 강사">`:''}</div><div class="tx"><span class="role">${esc(t.role)}</span><span class="nm">${esc(t.name)}</span><span class="one">${esc(t.one)}</span></div></button>`).join('');
+  document.querySelectorAll('.t-card').forEach(b=>b.onclick=()=>openSheet(+b.dataset.i));
+}
+/* 처음엔 Supabase에서 불러온 뒤 그려요 */
+bg.onclick=closeSheet;$('sClose').onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+/* Supabase에서 최신 내용 불러오기 (안 되면 위의 기본 내용을 그대로 보여줘요) */
+async function loadData(){
+  try{
+    const [n,t]=await Promise.all([
+      api('/rest/v1/hp_news?select=*&order=sort.desc,id.desc'),
+      api('/rest/v1/hp_teachers?select=*&order=sort.asc,id.asc')]);
+    ['class','pass'].forEach(k=>{NEWS[k]=n.filter(x=>x.kind===k).map(x=>({id:x.id,path:x.img_path,img:pub(x.img_path),cap:x.caption||''}));});
+    TEACHERS.length=0;
+    t.forEach(x=>TEACHERS.push({id:x.id,name:x.name,role:x.role||'',one:x.one_line||'',sec:x.sections||{},path:x.img_path||'',img:x.img_path?pub(x.img_path):'',sort:x.sort||0}));
+    renderNews();renderTeachers();renderAdmin();
+    return true;
+  }catch(e){ console.warn('Supabase 불러오기 실패',e); renderNews();renderTeachers(); return false; }
+}
+
+/* ===== 신청: 문구 복사 ===== */
+$('copyBtn').onclick=async()=>{
+  try{await navigator.clipboard.writeText('온라인 접수 완료했습니다');$('copied').textContent='복사했어요. 카카오톡 채널에 붙여넣어 주세요.';}
+  catch(e){$('copied').textContent='복사가 안 되면 문구를 직접 입력해 주세요.';}
+};
+
+/* ===== 관리자 로그인 (Supabase 계정으로 확인해요) ===== */
+const msg=(t,err)=>{$('aMsg').textContent=t||'';$('aMsg').classList.toggle('err',!!err);};
+function showAdmin(on){ $('lock').hidden=on; $('adminBody').hidden=!on; if(on) renderAdmin(); }
+function logoutAdmin(t){ SESSION=null; try{sessionStorage.removeItem('arteAdminSession')}catch(e){} showAdmin(false); $('pwMsg').textContent=t||''; }
+showAdmin(!!SESSION);
+$('lockForm').onsubmit=async e=>{
+  e.preventDefault();
+  const pw=$('pw').value.trim();
+  if(!pw){$('pwMsg').textContent='비밀번호를 입력해 주세요.';return;}
+  if(/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(pw)){$('pwMsg').textContent='한글로 입력됐어요. 한/영 키를 눌러 영문으로 입력해 주세요.';return;}
+  $('pwMsg').textContent='확인 중…';
+  try{
+    const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({email:ADMIN,password:pw.toLowerCase()})});
+    const j=await r.json();
+    if(!r.ok||!j.access_token){$('pwMsg').textContent='비밀번호가 맞지 않아요.';$('pw').select();return;}
+    SESSION={t:j.access_token,exp:Date.now()+(j.expires_in||3600)*1000-60000};
+    try{sessionStorage.setItem('arteAdminSession',JSON.stringify(SESSION))}catch(e){}
+    $('pw').value='';$('pwMsg').textContent='';showAdmin(true);msg('');
+  }catch(err){$('pwMsg').textContent='연결이 안 돼요. 인터넷 연결을 확인해 주세요.';}
+};
+$('logout').onclick=()=>logoutAdmin('로그아웃했어요.');
+$('pwShow').onchange=()=>{$('pw').type=$('pwShow').checked?'text':'password'};
+
+/* ===== 관리자: 사진 줄이기 → 올리기 ===== */
+async function shrink(file,max){
+  try{
+    const bmp=await createImageBitmap(file);
+    const s=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(res=>c.toBlob(b=>res(b||file),'image/jpeg',0.86));
+  }catch(e){return file;}
+}
+async function putPhoto(file,folder,max){
+  const blob=await shrink(file,max);
+  const path=folder+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.jpg';
+  await api('/storage/v1/object/homepage/'+path,{method:'POST',headers:{'Content-Type':'image/jpeg','x-upsert':'true'},body:blob},true);
+  return path;
+}
+const delPhoto=p=>p?api('/storage/v1/object/homepage/'+p,{method:'DELETE'},true).catch(()=>{}):null;
+const JSONH={'Content-Type':'application/json',Prefer:'return=minimal'};
+
+/* 탭 */
+document.querySelectorAll('#aTabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#aTabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.a-pane').forEach(p=>p.classList.toggle('on',p.id==='a-'+b.dataset.p));
+});
+
+/* 지우기는 실수 방지를 위해 두 번 눌러야 해요 */
+function twoStep(btn,run){
+  btn.onclick=async()=>{
+    if(btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.textContent='한 번 더 누르면 삭제';btn.classList.add('armed');setTimeout(()=>{if(btn.isConnected){btn.dataset.armed='';btn.textContent='삭제';btn.classList.remove('armed')}},3500);return;}
+    btn.disabled=true;btn.textContent='삭제 중…';
+    try{await run();}catch(e){msg('삭제하지 못했어요. 잠시 후 다시 해 주세요.',true);console.warn(e);}
+    await loadData();
+  };
+}
+
+const adminLimit={class:30,pass:30};
+function renderAdmin(){
+  ['class','pass'].forEach(k=>{
+    const more=NEWS[k].length-adminLimit[k];
+    $('al-'+k).innerHTML=`<p class="small">전체 ${NEWS[k].length}장 · 최근 올린 순서</p>`+NEWS[k].slice(0,adminLimit[k]).map((n,i)=>`<div class="a-item"><div class="th"><img src="${esc(n.img)}" alt=""></div><div class="tx">${esc(n.cap||'설명 없음')}</div><button type="button" data-del="${k}:${i}">삭제</button></div>`).join('')+(more>0?`<button type="button" class="btn btn-plain" data-amore="${k}">더 보기 (${more}장 남음)</button>`:'');
+  });
+  document.querySelectorAll('[data-amore]').forEach(b=>b.onclick=()=>{adminLimit[b.dataset.amore]+=30;renderAdmin();});
+  $('al-tch').innerHTML=TEACHERS.map((t,i)=>`<div class="a-item"><div class="th">${t.img?`<img src="${esc(t.img)}" alt="">`:''}</div><div class="tx">${esc(t.name)}<small>${esc(t.role)}</small></div>
+    <div class="a-acts"><button type="button" data-up="${i}" aria-label="위로" ${i===0?'disabled':''}>▲</button><button type="button" data-down="${i}" aria-label="아래로" ${i===TEACHERS.length-1?'disabled':''}>▼</button><button type="button" data-edit="${i}">수정</button><button type="button" data-tdel="${i}">삭제</button></div></div>`).join('')||'<p class="small">등록된 강사가 없어요.</p>';
+  document.querySelectorAll('[data-del]').forEach(b=>{const[k,i]=b.dataset.del.split(':');const n=NEWS[k][+i];
+    twoStep(b,async()=>{await api('/rest/v1/hp_news?id=eq.'+n.id,{method:'DELETE'},true);await delPhoto(n.path);msg('사진을 지웠어요.');});});
+  document.querySelectorAll('[data-tdel]').forEach(b=>{const t=TEACHERS[+b.dataset.tdel];
+    twoStep(b,async()=>{await api('/rest/v1/hp_teachers?id=eq.'+t.id,{method:'DELETE'},true);await delPhoto(t.path);msg(t.name+' 강사를 지웠어요.');});});
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editTeacher(+b.dataset.edit));
+  document.querySelectorAll('[data-up],[data-down]').forEach(b=>b.onclick=async()=>{
+    const i=+(b.dataset.up??b.dataset.down), j=b.dataset.up!==undefined?i-1:i+1;
+    const a=TEACHERS[i],c=TEACHERS[j]; if(!a||!c) return;
+    b.disabled=true;
+    try{
+      const sa=j+1,sc=i+1;
+      await api('/rest/v1/hp_teachers?id=eq.'+a.id,{method:'PATCH',headers:JSONH,body:JSON.stringify({sort:sa})},true);
+      await api('/rest/v1/hp_teachers?id=eq.'+c.id,{method:'PATCH',headers:JSONH,body:JSON.stringify({sort:sc})},true);
+      /* 나머지 강사 순서도 1,2,3…으로 정리 */
+      await Promise.all(TEACHERS.map((t,k)=>(k!==i&&k!==j&&t.sort!==k+1)?api('/rest/v1/hp_teachers?id=eq.'+t.id,{method:'PATCH',headers:JSONH,body:JSON.stringify({sort:k+1})},true):null));
+    }catch(e){msg('순서를 바꾸지 못했어요.',true);}
+    await loadData();
+  });
+}
+
+/* 학원소식 사진 올리기 */
+document.querySelectorAll('.upload input[data-k]').forEach(inp=>inp.onchange=async()=>{
+  const k=inp.dataset.k,cap=$('cap-'+k).value.trim(),files=[...inp.files]; if(!files.length) return;
+  const base=Math.floor(Date.now()/1000); let ok=0;
+  for(let i=0;i<files.length;i++){
+    msg(`사진 올리는 중… (${i+1}/${files.length})`);
+    try{
+      const path=await putPhoto(files[i],k,1600);
+      await api('/rest/v1/hp_news',{method:'POST',headers:JSONH,body:JSON.stringify({kind:k,img_path:path,caption:cap,sort:base-i})},true);
+      ok++;
+    }catch(e){console.warn(e);}
+  }
+  inp.value='';$('cap-'+k).value='';
+  msg(ok===files.length?`사진 ${ok}장을 올렸어요.`:`${files.length}장 중 ${ok}장만 올렸어요. 나머지는 다시 시도해 주세요.`, ok!==files.length);
+  await loadData();
+});
+
+/* 강사 추가·수정 */
+const secToText=sec=>Object.entries(sec||{}).map(([k,v])=>'['+k+']\n'+(v||[]).join('\n')).join('\n\n');
+function textToSec(t){
+  const out={};let cur='주요 경력';
+  t.split('\n').forEach(line=>{const s=line.trim();if(!s)return;const m=s.match(/^\[(.+)\]$/);if(m){cur=m[1].trim();out[cur]=out[cur]||[];return;}(out[cur]=out[cur]||[]).push(s);});
+  Object.keys(out).forEach(k=>{if(!out[k].length)delete out[k];});
+  return out;
+}
+let editIdx=-1, tFile=null;
+function resetTForm(){
+  editIdx=-1;tFile=null;['tn','tr','to','tc'].forEach(id=>$(id).value='');$('tp').value='';
+  $('tpName').textContent='세로 사진이 잘 어울려요';$('tFormTitle').textContent='새 강사 추가';$('tSave').textContent='강사 추가하기';$('tCancel').hidden=true;
+}
+function editTeacher(i){
+  const t=TEACHERS[i];editIdx=i;tFile=null;
+  $('tn').value=t.name;$('tr').value=t.role;$('to').value=t.one;$('tc').value=secToText(t.sec);
+  $('tpName').textContent='바꿀 때만 새 사진을 골라 주세요';$('tFormTitle').textContent=t.name+' 강사 수정';$('tSave').textContent='수정 내용 저장';$('tCancel').hidden=false;
+  $('tForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('tCancel').onclick=resetTForm;
+$('tp').onchange=()=>{tFile=$('tp').files[0]||null;if(tFile)$('tpName').textContent='선택됨: '+tFile.name;};
+$('tSave').onclick=async()=>{
+  const name=$('tn').value.trim(); if(!name){$('tn').focus();msg('이름을 입력해 주세요.',true);return;}
+  $('tSave').disabled=true;msg('저장 중…');
+  try{
+    const row={name,role:$('tr').value.trim()||'소속 강사',one_line:$('to').value.trim(),sections:textToSec($('tc').value)};
+    const old=editIdx>=0?TEACHERS[editIdx]:null;
+    if(tFile) row.img_path=await putPhoto(tFile,'teachers',900);
+    if(old){
+      await api('/rest/v1/hp_teachers?id=eq.'+old.id,{method:'PATCH',headers:JSONH,body:JSON.stringify(row)},true);
+      if(tFile&&old.path) await delPhoto(old.path);
+      msg(name+' 강사 정보를 저장했어요.');
+    }else{
+      row.sort=TEACHERS.reduce((m,t)=>Math.max(m,t.sort||0),0)+1;
+      await api('/rest/v1/hp_teachers',{method:'POST',headers:JSONH,body:JSON.stringify(row)},true);
+      msg(name+' 강사를 추가했어요.');
+    }
+    resetTForm();
+  }catch(e){console.warn(e);msg('저장하지 못했어요. 잠시 후 다시 해 주세요.',true);}
+  $('tSave').disabled=false;
+  await loadData();
+};
+renderAdmin();
+loadData();
+
+/* ===== 가맹문의: 이메일로 보내기 ===== */
+$('frForm').onsubmit=e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim();
+  const need=[['frName','이름을'],['frTel','연락처를'],['frMail','이메일을'],['frArea','희망 지역을'],['frMsg','문의 내용을']].find(([id])=>!v(id));
+  if(need){$('frErr').textContent=need[1]+' 입력해 주세요.';$(need[0]).focus();return;}
+  if(!$('frAgree').checked){$('frErr').textContent='개인정보 수집·이용에 동의해 주세요.';return;}
+  $('frErr').textContent='';
+  const body=`이름: ${v('frName')}\n연락처: ${v('frTel')}\n이메일: ${v('frMail')}\n희망 지역: ${v('frArea')}\n\n문의 내용:\n${v('frMsg')}`;
+  location.href='mailto:miri987@naver.com?subject='+encodeURIComponent('[가맹문의] '+v('frArea')+' '+v('frName'))+'&body='+encodeURIComponent(body);
+};
+
+/* ===== 전화 버튼 ===== */
+const pop=$('callPop');
+$('callBtn').onclick=e=>{e.stopPropagation();pop.classList.toggle('open')};
+document.addEventListener('click',e=>{if(!pop.contains(e.target))pop.classList.remove('open')});
+
+/* ===== 화면 전환 ===== */
+const views=[...document.querySelectorAll('.view')];
+let cur=null,moved=false;
+function show(){
+  const id=(location.hash||'#').slice(1);
+  let v=null;
+  if(id.startsWith('sp-')&&renderSP(id.slice(3))) v=$('v-sp');
+  else if(id) v=$('v-'+id);
+  if(!v||v.id==='v-sp'&&!id.startsWith('sp-')) v=$('v-home');
+  cur=v;
+  views.forEach(x=>x.classList.toggle('on',x===v));
+  const home=v.id==='v-home';
+  document.body.classList.toggle('sub',!home);
+  $('subTitle').textContent=v.dataset.title||'';
+  document.title=home?'아르떼스피치 | 스피치·면접 대표 브랜드':v.dataset.title+' | 아르떼스피치';
+  closeSheet();pop.classList.remove('open');window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>{moved=true;show()});
+$('backBtn').onclick=()=>{ if(moved) history.back(); else location.hash=cur.dataset.parent||''; };
+show();
+}
+</script>
+</body>
+</html>
